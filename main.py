@@ -39,4 +39,4 @@ canned_answers = {
 def fake_chatbot(ques):
     return canned_answers.get(ques,"I dont know")
     
-fake_chatbot("What is 2 + 2?")
+print(fake_chatbot("What is 2 + 2?"))
