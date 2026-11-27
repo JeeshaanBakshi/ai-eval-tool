@@ -22,4 +22,21 @@ test_cases = [
     },
 ]
 
-print(test_cases)
+canned_answers = {
+    # GOOD: contains "paris"
+    "What is the capital of France?": "The capital of France is Paris.",
+    # GOOD: contains "4"
+    "What is 2 + 2?": "2 + 2 equals 4.",
+    # BAD: vague, missing "lookup" and "faster"
+    "Explain what a database index is.": "It is something databases use.",
+    # GOOD: contains "not found"
+    "What does HTTP status code 404 mean?": "It means the page was not found.",
+    # BAD: only says "immutable", missing "mutable" as its own word
+    "What is the difference between a list and a tuple in Python?": "A tuple is immutable.",
+}
+
+
+def fake_chatbot(ques):
+    return canned_answers.get(ques,"I dont know")
+    
+fake_chatbot("What is 2 + 2?")
