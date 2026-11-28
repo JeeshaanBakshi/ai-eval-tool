@@ -36,7 +36,25 @@ canned_answers = {
 }
 
 
-def fake_chatbot(ques):
-    return canned_answers.get(ques,"I dont know")
-    
-print(fake_chatbot("What is 2 + 2?"))
+def fake_chatbot(question):
+    return canned_answers.get(question, "I don't know")
+
+
+def score(answer, expected_keywords):
+    answer_lower = answer.lower()
+    for keyword in expected_keywords:
+        if keyword not in answer_lower:
+            return False
+    return True
+
+
+passed = 0
+for case in test_cases:
+    answer = fake_chatbot(case["question"])
+    if score(answer, case["expected_keywords"]):
+        print("PASS:", case["question"])
+        passed += 1
+    else:
+        print("FAIL:", case["question"])
+
+print(f"{passed}/{len(test_cases)} passed")
