@@ -8,7 +8,7 @@ A test harness for LLM apps. You write test cases (a question plus what a good a
 
 - Test cases defined as data: a question and `expected_keywords`
 - A stand-in chatbot with canned answers (so the scorer can be tested without an API key)
-- Keyword scoring: an answer passes only if every expected keyword appears in it
+- Keyword scoring: an answer passes only if every expected keyword appears in it as a whole word (so "immutable" does not match "mutable")
 - A runner that prints PASS/FAIL per case and a total
 
 ```
@@ -17,11 +17,11 @@ PASS: What is the capital of France?
 PASS: What is 2 + 2?
 FAIL: Explain what a database index is.
 PASS: What does HTTP status code 404 mean?
-PASS: What is the difference between a list and a tuple in Python?
-4/5 passed
+FAIL: What is the difference between a list and a tuple in Python?
+3/5 passed
 ```
 
-Known limitation: scoring is a plain substring check, so "immutable" also matches the keyword "mutable". Word-boundary matching is on the roadmap.
+The two failures are intended: the stand-in chatbot gives vague answers to those questions, and the scorer catches them.
 
 ## Run it
 

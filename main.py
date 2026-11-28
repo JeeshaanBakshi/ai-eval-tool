@@ -1,3 +1,6 @@
+import re
+
+
 test_cases = [
     {
         "question": "What is the capital of France?",
@@ -43,7 +46,8 @@ def fake_chatbot(question):
 def score(answer, expected_keywords):
     answer_lower = answer.lower()
     for keyword in expected_keywords:
-        if keyword not in answer_lower:
+        # whole-word match, so "immutable" does not count as "mutable"
+        if not re.search(r"\b" + re.escape(keyword.lower()) + r"\b", answer_lower):
             return False
     return True
 
